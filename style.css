@@ -1,0 +1,315 @@
+*{
+    padding : 0;
+    margin : 0;
+
+}
+::-webkit-scrollbar{
+    display : none;
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+/* Backgorund */
+#background{
+     position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    z-index: 1;
+    filter : blur(3px);
+    transform : scale(1.03);
+}
+
+/* Main dashboard */
+.dashboard {
+    position: relative;
+    z-index: 2;
+    min-height : 100vh;
+}
+/* Nav bar */
+.nav{
+    display : flex;
+    height : 70px;
+    width : 100%;
+    background-color : transparent;
+    align-items : center;
+    justify-content : space-between;
+}
+
+
+/* Search bar */
+.search{
+    width : 450px;
+    height : 35px;
+    display : flex;
+    align-items : center;
+    justify-content : space-between;
+    background-color : rgb(60, 60, 88);
+    border-radius : 8px;
+    padding : 4px;
+    border : 2px solid white;
+    margin-left : auto;
+    margin-top : 10px;
+    margin-right : 10px;
+
+}
+.search-bar{
+    width : 405px;
+    height : 100%;
+    border-radius : 0 8px 8px 0;
+    padding-left: 10px;
+    border : none;
+}
+.search-icon{
+    color:  white;
+    font-size : 18px;
+    padding : 9px;
+}
+#error-msg {
+    color:black;
+    margin-top: 5px;
+    font-size: 14px;
+    text-align: center;
+    font-size : 16px;
+}
+
+/* App name */
+.name{
+    font-size :25px;
+    font-weight : bold;
+    color : white;
+}
+.app-icon{
+    width : 150px;
+    height : 50px;
+    display : flex;
+    align-items : center;
+    justify-content : space-evenly;
+    padding : 10px;
+}
+.cloud{
+    font-size : 20px;
+    color :rgb(60, 60, 88);
+}
+
+/* Main section */
+main {
+    width: 100%;
+    min-height: calc(100vh - 50px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    padding-top: 100px;
+    box-sizing: border-box;
+}
+
+/* Location and main quote */
+.location{
+   position : relative;
+   top : -70px;
+}
+.location h1{
+    font-size : 35px;
+    
+}
+.location{
+    color : white;
+    text-align : center;
+}
+#location-name{
+    font-size : 17px;
+}
+
+
+/* Current temperature */
+.actual-temp{
+    font-size : 55px;
+     color: white;
+    font-weight : bolder;
+     position : relative;
+    top : -75px;
+}
+
+/* Current rain */
+.rain{
+    z-index : 3;
+    position : relative;
+    top : -77px;
+    color : white;
+    font-size : 20px;
+}
+
+/* Hourly wheather containers */
+.today{
+    width : 100%;
+    display : flex;
+   justify-content : center;
+    gap : 10px;
+    position : relative;
+    top : -70px;
+
+}
+.today-temp{
+    width : 105px;
+    height : 105px;
+    text-align : center;
+    display : flex;
+    flex-direction : column;
+    justify-content : center;
+    gap : 6px;
+    align-items : center;
+     background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+   border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 15px;
+
+    padding: 15px;
+    color: white;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    
+}
+.temp{
+    font-size : 25px;
+   
+}
+.emoji{
+    font-size : 26px;
+}
+.time{
+    font-size : 17px;
+}
+
+/* learn more */
+.btn-more {
+     background-color : transparent;
+    color : white;
+    font-size : 15px;
+    border : none;
+}
+
+.btn-more:hover {
+    color:rgb(3, 3, 58);
+}
+
+/* Go to back button */
+#back{
+    background-color : transparent;
+    color : white;
+    font-size : 15px;
+    border : none;
+}
+#back:hover{
+    color : rgb(3, 3, 58);
+}
+
+/* Other factors container */
+.humidity{
+    width : 100px;
+    height : 100px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+   border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 15px;
+
+    padding: 15px;
+    color: white;
+    display : flex;
+    justify-content : space-between;
+    align-items : center;
+    flex-direction : column;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+.wind-speed{
+    width : 100px;
+    height : 100px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+   border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 15px;
+
+    padding: 15px;
+    color: white;
+    display : flex;
+    justify-content : space-between;
+    align-items : center;
+    flex-direction : column;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+
+}
+.uv-index{
+    width : 100px;
+    height : 100px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+   border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 15px;
+
+    padding: 15px;
+    color: white;
+    display : flex;
+    justify-content : space-between;
+    align-items : center;
+    flex-direction : column;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+.other-factors{
+    width : 100%;
+    display : flex;
+    justify-content : center;
+    gap : 10px;
+    position : relative;
+    top : -67px;
+
+}
+.title{
+    font-size : 20px;
+}
+.value{
+     position : relative;
+    top : -32px;
+    font-size : 20px;
+    color : white;
+    overflow-wrap: break-word;
+}
+
+
+/* Last quote */
+.quote{
+    height : 50px;
+    width : 1000px;
+    position : relative;
+    top : -60px;
+    display : flex;
+    justify-content : center;
+    text-align : center;
+    align-items : center;
+    color : white;
+    font-size : 20px;
+}
+
+.cold-theme * {
+    color: black !important;
+}
+
+
+ 
+
