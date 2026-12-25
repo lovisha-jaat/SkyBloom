@@ -78,7 +78,7 @@ html, body {
     margin-top: 5px;
     font-size: 14px;
     text-align: center;
-    font-size : 16px;
+    font-size : clamp()
 }
 
 /* App name */
@@ -311,5 +311,441 @@ main {
 }
 
 
- 
 
+/* ==============================
+   LARGE TABLETS AND SMALL LAPTOPS
+   1024px and below
+================================= */
+
+@media screen and (max-width: 1024px) {
+
+    main {
+        padding-top: 80px;
+        gap: 8px;
+    }
+
+    .search {
+        width: 350px;
+    }
+
+    .search-bar {
+        width: 100%;
+        min-width: 0;
+    }
+    .location{
+         position : relative;
+        top : -45px;
+    }
+
+    .location h1 {
+        font-size: 30px;
+    }
+
+    .actual-temp {
+        font-size: 48px;
+         position : relative;
+        top : -45px;
+    }
+
+    .rain {
+        font-size: 18px;
+         position : relative;
+        top : -45px;
+    }
+
+    .today {
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 0 15px;
+        box-sizing: border-box;
+        position : relative;
+        top : -30px;
+    }
+
+    .today-temp {
+        width: 100px;
+        height: 100px;
+        padding: 12px;
+    }
+
+    .temp {
+        font-size: 22px;
+    }
+
+    .emoji {
+        font-size: 23px;
+    }
+
+    .time {
+        font-size: 14px;
+    }
+
+    .other-factors {
+        gap: 8px;
+         position : relative;
+        top : -27px;
+    }
+
+    .humidity,
+    .wind-speed,
+    .uv-index {
+        width: 100px;
+        height: 100px;
+        padding: 12px;
+    }
+
+    .title,
+    .value {
+        font-size: 17px;
+    }
+
+    .quote {
+        width: 90%;
+        font-size: 18px;
+         position : relative;
+        top : -15px;
+    }
+}
+
+
+/* ==============================
+   TABLETS
+   768px and below
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .nav {
+        height: auto;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    .name {
+        font-size: 21px;
+    }
+
+    .app-icon {
+        width: auto;
+        padding: 5px;
+    }
+
+    .search {
+        width: 300px;
+        height: 32px;
+    }
+
+    main {
+        padding-top: 75px;
+    }
+
+    .location h1 {
+        font-size: 27px;
+    }
+
+    #location-name {
+        font-size: 15px;
+      
+    }
+
+    .actual-temp {
+        font-size: 42px;
+       
+    }
+
+    .rain {
+        font-size: 16px;
+       
+    }
+
+    .today {
+        gap: 10px;
+        padding: 0 20px;
+      
+    }
+
+    .today-temp {
+        width: 90px;
+        height: 90px;
+        padding: 10px;
+    }
+
+    .temp {
+        font-size: 20px;
+    }
+
+    .emoji {
+        font-size: 21px;
+    }
+
+    .time {
+        font-size: 13px;
+    }
+    .rain-percent{
+        font-size : 13px;
+    }
+    .btn-more{
+        font-size : 13px;
+    }
+
+    .other-factors {
+        gap: 10px;
+    
+    }
+
+    .humidity,
+    .wind-speed,
+    .uv-index {
+        width: 90px;
+        height: 90px;
+        padding: 10px;
+    }
+
+    .title,
+    .value {
+        font-size: 17px;
+    }
+
+    .quote {
+        width: 90%;
+        font-size: 16px;
+       
+    }
+}
+
+
+/* ==============================
+   MOBILE PHONES
+   554px and below
+================================= */
+
+@media screen and (max-width: 554px) {
+
+    .nav {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .search {
+        width: 400px;
+        height : 40px;
+        max-width: 500px;
+        margin: 0;
+        box-sizing: border-box;
+    }
+    .search-icon{
+        font-size : 15px;
+    }
+
+    .search-bar {
+        width: 100%;
+        font-size : 11.5px;
+    }
+   
+    #error-msg {
+        font-size: 12px;
+    }
+
+    main {
+        padding-top: 55px;
+        gap: 8px;
+    }
+
+    .location {
+        top: -35px;
+        padding: 0 10px;
+    }
+     #location-name{
+        font-size : 14.5px;
+     }
+
+
+    .location h1 {
+        font-size: 24px;
+    }
+
+    
+    .actual-temp {
+        font-size: 36px;
+        top: -40px;
+    }
+
+    .rain {
+        font-size: 14px;
+        top: -42px;
+    }
+
+    .today {
+        top: -35px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 92%;
+        gap: 10px;
+        padding: 0;
+    }
+
+    .today-temp {
+        width:auto;
+        height: 90px;
+        
+        box-sizing: border-box;
+        gap: 4px;
+    }
+
+    .temp {
+        font-size: 17px;
+    }
+
+    .emoji {
+        font-size: 20px;
+    }
+
+    .time {
+        font-size: 12px;
+    }
+    .rain-percent{
+        font-size : 10px;
+    }
+    .btn-more{
+        font-size : 13px;
+    }
+    .other-factors {
+        top: -30px;
+        gap: 8px;
+    }
+
+    .humidity,
+    .wind-speed,
+    .uv-index {
+        width: 95px;
+        height: 75px;
+        padding: 8px;
+        box-sizing: border-box;
+    }
+
+    .title {
+        font-size: 13px;
+    }
+
+    .value {
+        font-size: 14px;
+        top: -20px;
+    }
+
+    .quote {
+        top: -10px;
+        width: 90%;
+        height: auto;
+        font-size: 14px;
+        padding-bottom: 15px;
+    }
+}
+
+
+/* ==============================
+   SMALL MOBILE PHONES
+   400px and below
+================================= */
+
+@media screen and (max-width: 400px) {
+
+    .name {
+        font-size: 19px;
+        position : relative;
+        top : -10px;
+    }
+    .cloud{
+        position : relative;
+        top : -9px;
+    }
+    .location{
+        position : relative;
+        top : -70px;
+    }
+
+    .location h1 {
+        font-size: 21px;
+    }
+    .search-bar{
+        font-size : 10px;
+    }
+    .search{
+        width : 250px;
+    }
+    .search-icon{
+        font-size : 14px;
+    }
+    .search-container{
+        position : relative;
+        top : -26px;
+    }
+    .rain-percent{
+        font-size : 10px;
+       
+    }
+    .actual-temp {
+        font-size: 32px;
+        position : relative;
+        top : -60px;
+    }
+    .rain{
+        position : relative;
+        top : -60px;
+    }
+
+    .today {
+        width: 95%;
+        gap: 7px;
+        position : relative;
+        top : -50px;
+    }
+
+    .today-temp {
+        height: 77px;
+        padding-top: 15px;
+        padding-bottom : 15px;
+    }
+
+    .temp {
+        font-size: 13px;
+    }
+
+    .emoji {
+        font-size: 15px;
+    }
+
+    .time {
+        font-size: 11px;
+    }
+    .btn-more{
+        font-size : 11px;
+    }               
+
+    .other-factors {
+        gap: 6px;
+        position : relative;
+        top : -40px;
+    }
+
+    .humidity,
+    .wind-speed,
+    .uv-index {
+        width: 80px;
+        height: 70px;
+        padding : 6px;
+    
+    }
+
+    .title {
+        font-size: 12px;
+    }
+
+    .value {
+        position : relative;
+        font-size: 12px;
+    }
+
+    .quote {
+        font-size: 13px;
+    }
+}
