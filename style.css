@@ -730,7 +730,7 @@ main {
     .humidity,
     .wind-speed,
     .uv-index {
-        width: 95px;
+        width: 110px;
         height: 80px;
         padding : 6px;
     
