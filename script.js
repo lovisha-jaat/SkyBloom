@@ -65,7 +65,7 @@ async function getWheather(lati, longi) {
         const currentRainVal = currIndex !== -1
             ? data.hourly.precipitation_probability[currIndex]
             : 0;
-            //All current information for changing the emojiis and the background
+        //All current information for changing the emojiis and the background
         const currentTemp = data.current.temperature_2m;
         const currWheatherCode = data.current.weather_code;
         const currWindSpeed = data.current.wind_speed_10m;
@@ -75,7 +75,7 @@ async function getWheather(lati, longi) {
         const wheatherCode = data.hourly.weather_code;
         const temperature = data.hourly.temperature_2m;
         const time = data.hourly.time;
-        
+
         //Current time for starting the loop
         let startIndex = time.findIndex(t => t >= data.current.time);
         const rain = data.hourly.precipitation_probability;
@@ -187,16 +187,16 @@ function goBack(temperature, time, startIndex, wheatherCode, isDay, rain) {
 
 //Search for location
 searchInput.addEventListener("keydown", (event) => {
-     errorMsg.innerHTML = "";
+    errorMsg.innerHTML = "";
     if (event.key == "Enter") {
         event.preventDefault();
 
         const city = searchInput.value.trim();
         if (city) {
             getlatitude(city);
-            searchInput.value = ""; 
+            searchInput.value = "";
         }
-       
+
 
     }
 });
@@ -207,7 +207,9 @@ let lati;
 let longi;
 async function getlatitude(city) {
     try {
-        const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=5`);
+        const response = await fetch(
+            `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=10&language=en`
+        );
         if (!response.ok) {
             throw new Error("Error in fecthing the data");
         }
@@ -225,9 +227,9 @@ async function getlatitude(city) {
 
     } catch (error) {
         errorMsg.innerHTML = "<i>Location does not exist</i>";
-        setTimeout(()=>{
+        setTimeout(() => {
             errorMsg.innerHTML = "";
-        },4000)
+        }, 4000)
         console.log("Error in fetching the data");
     }
 
@@ -239,8 +241,8 @@ function changeBackground(temperature, currentRainVal, currWindSpeed) {
     if (currentRainVal >= 60) {
         //Main quote 
         todayQuote.innerText = "It's a Rainy Day Today! 🌧️";
-       document.body.classList.remove("cold-theme");
-       //Addtional quote 
+        document.body.classList.remove("cold-theme");
+        //Addtional quote 
         quote.innerText = "🌧️ Let the rain wash away yesterday and bring new beginnings. 🌧️";
         backgroundSource.src = "videos/rainy.mp4";
     }
@@ -248,7 +250,7 @@ function changeBackground(temperature, currentRainVal, currWindSpeed) {
         todayQuote.innerText = "Today is a Very Windy Day! 🍃";
         quote.innerText = "🍃 Dance with the wind and let life flow naturally. 🍃";
         document.body.classList.add("cold-theme");
-       todaybox.style.border = "1px solid rgba(43, 35, 35, 0.6) !important;"
+        todaybox.style.border = "1px solid rgba(43, 35, 35, 0.6) !important;"
         backgroundSource.src = "videos/wind.mp4";
     }
     else if (temperature < 10) {
