@@ -14,21 +14,28 @@ const quote = document.getElementById("last-quote");
 const todaybox = document.querySelector(".today-temp");
 const todayQuote = document.getElementById("today-quote");
 
-//Get the current location longitude and latitude
 function getCurrentWheather() {
-    navigator.geolocation.getCurrentPosition((position) => {
-        const latitude = position.coords.latitude;
-        const longitude = position.coords.longitude;
-        //Get wheather of the current location
-        getWheather(latitude, longitude);
 
-        //Get the location name of the current location
-        getLocation(latitude, longitude);
-    }, (error) => {
-        console.log("Location position denied or unavailable");
-    });
+    console.log("Function started");
+
+    navigator.geolocation.getCurrentPosition(
+
+        (position) => {
+            console.log("Location successfully received");
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            getWheather(latitude, longitude);
+            getLocation(latitude, longitude);
+        },
+
+        (error) => {
+            console.log("Location error:", error.code, error.message);
+            locationName.innerHTML = "Please turn on your device location.";
+        });
+       
 }
-
 
 //This gives the name of the current location with longitude and latitude
 async function getLocation(lati, longi) {
