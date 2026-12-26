@@ -14,22 +14,25 @@ const quote = document.getElementById("last-quote");
 const todaybox = document.querySelector(".today-temp");
 const todayQuote = document.getElementById("today-quote");
 
+let locationWatchId = null;
+
 function getCurrentWheather() {
 
     console.log("Function started");
 
-   let locationWatchId =  navigator.geolocation.watchPosition(
+    if (locationWatchId !== null) return;
+
+    locationWatchId = navigator.geolocation.watchPosition(
 
         (position) => {
             console.log("Location successfully received");
 
             const latitude = position.coords.latitude;
             const longitude = position.coords.longitude;
-            navigator.geolocation.clearWatch(locationWatchId);
-            locationWatchId = null;
 
             getWheather(latitude, longitude);
             getLocation(latitude, longitude);
+
         },
 
         (error) => {
@@ -44,17 +47,15 @@ function getCurrentWheather() {
             else if (error.code === 3) {
                 locationName.innerHTML = "Unable to detect location. Please wait...";
             }
-
         },
+
         {
-            enableHighAccuracy : true,
-            maximumAge : 0,
-            timeout : 15000
+            enableHighAccuracy: true,
+            maximumAge: 0,
+            timeout: 15000
         }
     );
-       
 }
-
 //This gives the name of the current location with longitude and latitude
 async function getLocation(lati, longi) {
     const response = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lati}&lon=${longi}&format=json`);
