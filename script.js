@@ -18,13 +18,15 @@ function getCurrentWheather() {
 
     console.log("Function started");
 
-    navigator.geolocation.getCurrentPosition(
+   let locationWatchId =  navigator.geolocation.watchPosition(
 
         (position) => {
             console.log("Location successfully received");
 
             const latitude = position.coords.latitude;
             const longitude = position.coords.longitude;
+            navigator.geolocation.clearWatch(locationWatchId);
+            locationWatchId = null;
 
             getWheather(latitude, longitude);
             getLocation(latitude, longitude);
@@ -32,8 +34,24 @@ function getCurrentWheather() {
 
         (error) => {
             console.log("Location error:", error.code, error.message);
-            locationName.innerHTML = "Please turn on your device location.";
-        });
+
+            if (error.code === 1) {
+                locationName.innerHTML = "Please allow location access.";
+            }
+            else if (error.code === 2) {
+                locationName.innerHTML = "Please turn on your device location.";
+            }
+            else if (error.code === 3) {
+                locationName.innerHTML = "Unable to detect location. Please wait...";
+            }
+
+        },
+        {
+            enableHighAccuracy : true,
+            maximumAge : 0,
+            timeout : 15000
+        }
+    );
        
 }
 
